@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Life in Pages — A personal journal about travel, reading, learning and life.">
+<title>Life in Pages | My Little Journal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f7f5ef;
+  --ink: #292b23;
+  --muted: #858477;
+  --green: #66735a;
+  --line: #deddd3;
+  --white: #fffefa;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.menu-button {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.hero {
+  padding: 75px 0 55px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+.hero h1 em { color: var(--green); }
+
+.hero-copy {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 420px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  display: block;
+}
+
+.signature {
+  margin-top: 28px;
+  display: inline-block;
+  border-bottom: 1px solid var(--green);
+  padding-bottom: 5px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.section {
+  padding: 70px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.section-heading h2 {
+  font-size: 38px;
+  margin: 5px 0 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-image {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+}
+
+.about-text h2 {
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.about-text p {
+  color: #77766c;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card img {
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s;
+}
+
+.card { overflow: hidden; }
+
+.card:hover img { transform: scale(1.035); }
+
+.card .number {
+  margin-top: 17px;
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.card h3 {
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.quote {
+  padding: 75px 15px;
+  text-align: center;
+  background: #eaeade;
+}
+
+.quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 4vw, 39px);
+  max-width: 700px;
+  margin: 15px auto;
+  line-height: 1.45;
+}
+
+.quote small {
+  color: var(--green);
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.journal-box {
+  background: var(--white);
+  padding: 35px;
+  border: 1px solid var(--line);
+}
+
+.journal-box h3 {
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+
+.journal-box p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 700px) {
+  .nav { min-height: 65px; }
+  .menu-button { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    padding: 20px 6%;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+    z-index: 5;
+  }
+  .nav-links.show { display: flex; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 45px;
+    gap: 28px;
+  }
+  .hero-image { height: 310px; }
+  .about-grid { grid-template-columns: 1fr; gap: 25px; }
+  .cards { grid-template-columns: 1fr; gap: 35px; }
+  .card img { height: 270px; }
+  .section { padding: 50px 0; }
+  .section-heading h2 { font-size: 31px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">Life in Pages.</a>
+    <button class="menu-button" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="打开导航菜单">☰</button>
+    <nav class="nav-links">
+      <a href="#about">ABOUT</a>
+      <a href="#travel">TRAVEL</a>
+      <a href="#reading">READING</a>
+      <a href="#learning">LEARNING</a>
+      <a href="#journal">JOURNAL</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="container hero">
+    <div>
+      <div class="eyebrow">A PERSONAL JOURNAL · VOL. 01</div>
+      <h1>A life<br>in <em>little</em><br>chapters.</h1>
+      <p class="hero-copy">
+        生活是一场持续更新的旅行。
+        在这里，收藏走过的城市、读过的书、
+        学过的语言，以及每一个值得记录的瞬间。
+      </p>
+      <a class="signature" href="#about">DISCOVER MY WORLD ↗</a>
+    </div>
+    <img class="hero-image"
+      src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
+      alt="山川湖泊与宁静风景">
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <img class="about-image"
+        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85"
+        alt="阳光穿过森林">
+      <div class="about-text">
+        <div class="eyebrow">01 / ABOUT ME</div>
+        <h2>Hello, welcome<br>to my little world.</h2>
+        <p>
+          你好，欢迎来到我的个人空间。
+          我喜欢旅行、阅读、探索不同的语言和文化，
+          也喜欢在忙碌的日常里发现生活的小美好。
+        </p>
+        <p>
+          这里没有固定的主题，只有不断生长的好奇心。
+          希望用文字和照片，记录每一个认真生活的日子。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="travel">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">02 / EXPLORE THE WORLD</div>
+          <h2>Places & Journeys.</h2>
+        </div>
+        <p>城市漫游 · 风景 · 旅行故事</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=85" alt="城市夜景">
+          <div class="number">TRAVEL NOTE · 001</div>
+          <h3>City Walks</h3>
+          <p>在陌生的城市，寻找熟悉的生活气息。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="自然风景">
+          <div class="number">TRAVEL NOTE · 002</div>
+          <h3>Into Nature</h3>
+          <p>把时间交给山川、海洋与远方。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=85" alt="湖泊旅行">
+          <div class="number">TRAVEL NOTE · 003</div>
+          <h3>Little Escapes</h3>
+          <p>短暂出走，也是生活的另一种答案。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <small>A NOTE TO MYSELF</small>
+    <p>"Collect moments, not things.<br>Keep learning, keep wandering."</p>
+    <small>LIVE SLOWLY · DREAM FREELY</small>
+  </section>
+
+  <section class="section" id="reading">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">03 / BETWEEN THE PAGES</div>
+          <h2>Books & Thoughts.</h2>
+        </div>
+        <p>阅读 · 思考 · 灵感收藏</p>
+      </div>
+      <div class="journal-box">
+        <h3>A reader lives a thousand lives.</h3>
+        <p>每一本书，都是一次新的相遇。这里将收藏喜欢的句子、读书笔记，以及那些让我停下来思考的时刻。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="learning">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">04 / ALWAYS CURIOUS</div>
+          <h2>Learning & Growing.</h2>
+        </div>
+        <p>语言 · 知识 · 新的可能</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=85" alt="笔记本与书写">
+          <div class="number">LANGUAGE</div>
+          <h3>Vietnamese & English</h3>
+          <p>在语言中认识更广阔的世界。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=85" alt="书籍">
+          <div class="number">KNOWLEDGE</div>
+          <h3>Keep Exploring</h3>
+          <p>保持好奇，不断学习新的知识。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85" alt="工作空间">
+          <div class="number">CAREER</div>
+          <h3>Work & Life</h3>
+          <p>在工作与生活之间寻找自己的节奏。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journal">
+    <div class="container">
+      <div class="eyebrow">05 / THE ONGOING STORY</div>
+      <div class="journal-box">
+        <h3>Dear future me,</h3>
+        <p>
+          希望未来的自己，依然保有热爱生活的勇气，
+          依然愿意探索、学习、旅行，也依然记得
+          为平凡的日子留下一点温柔。
+        </p>
+        <p>每一天，都是新的一页。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    LIFE IN PAGES · MADE WITH LOVE
+    <br><br>
+    © <span id="year"></span> MY LITTLE JOURNAL
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
